@@ -14,10 +14,36 @@ type Field struct {
 type ColVal struct {
 	Val          []byte     // 顺序存储的所有行的二进制数据，对于空行 Val 中不记录任何信息
 	Offset       []uint32   // 只针对string类型字段有效，由于string类型是变长的，需要记录每行数据在 Val 中的偏移量
-	Bitmap       []byte     // 用于处理空行，用一个bit位表示某行数据是否为空
+	Bitmap       []byte     // 用于处理空行，用一个bit位表示某行数据是否为空，每个字节内部，按小端序计算
 	BitMapOffset int        // 通常为0 ， 用于处理 Bitmap 拆分，裁剪等场景，表示前N个bit位无效
 	Len          int        // 数据行数
 	NilCount     int        // 空行数量
 }
 ```
 
+- 空行举例: 写入三行int64数据，第二行为空
+
+```
+// 写入  1 空 2  三个值
+type ColVal struct {
+	Val          []byte     // 16字节，大端模式：0000 0001 0000 0002
+	Offset       []uint32   // 非string，无数据
+	Bitmap       []byte     // 1个字节，bit位为：0 0 0 0 0 1 0 1
+	BitMapOffset int        // 0
+	Len          int        // 3
+	NilCount     int        // 1
+}
+```
+
+- string 类型举例
+```
+// 写入  aa bbb cccc  三个值
+type ColVal struct {
+	Val          []byte     // 9字节： []byte(aabbbccc)
+	Offset       []uint32   // 三个值：0,2,5
+	Bitmap       []byte     // 1个字节，bit位为：0 0 0 0 0 1 1 1
+	BitMapOffset int        // 0
+	Len          int        // 3
+	NilCount     int        // 0
+}
+```
