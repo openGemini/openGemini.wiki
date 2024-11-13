@@ -21,7 +21,7 @@ type ColVal struct {
 }
 ```
 
-##### Filed 取值
+##### Filed.Type 取值
 
 |字段类型|取值|
 |--|--|
