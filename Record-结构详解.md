@@ -21,7 +21,18 @@ type ColVal struct {
 }
 ```
 
-- 空行举例: 写入三行int64数据，第二行为空
+##### Filed 取值
+
+|字段类型|取值|
+|--|--|
+|int64|1|
+|float64|3|
+|string|4|
+|boolean|5|
+|tag|6|
+tag 为特殊类型，用于指定该列为tag，tag列对应的基本类型为string
+
+##### 空行举例: 写入三行int64数据，第二行为空
 
 ```
 // 写入  1 空 2  三个值
@@ -35,7 +46,7 @@ type ColVal struct {
 }
 ```
 
-- string 类型举例
+##### string 类型举例
 ```
 // 写入  aa bbb cccc  三个值
 type ColVal struct {
