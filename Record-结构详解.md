@@ -30,7 +30,8 @@ type ColVal struct {
 |string|4|
 |boolean|5|
 |tag|6|
-tag 为特殊类型，用于指定该列为tag，tag列对应的基本类型为string
+
+- tag 为特殊类型，用于指定该列为tag，tag列对应的基本类型为string
 
 ##### 空行举例: 写入三行int64数据，第二行为空
 
