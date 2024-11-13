@@ -33,6 +33,13 @@ type ColVal struct {
 
 - tag 为特殊类型，用于指定该列为tag，tag列对应的基本类型为string
 
+##### Record 有效性校验
+
+- Schema中，除了time列外，其他列应该是按字段序排列，time列始终是最后一列
+- time 列不能包含空值，即：bitmap 全1 ColVal.NilCount == 0
+- 每列的数据行数必须是相等的（空列用bitmap标识）,即 ColVal.Len 都相同
+- 对于string，tag 类型的列: `ColVal.Len == len(ColVal.Offset)`
+
 ##### 空行举例: 写入三行int64数据，第二行为空
 
 ```
