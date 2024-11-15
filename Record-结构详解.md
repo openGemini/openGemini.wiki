@@ -36,9 +36,9 @@ type ColVal struct {
 ##### Record 有效性校验
 
 - Schema中，除了time列外，其他列应该是按字段序排列，time列始终是最后一列
-- time 列不能包含空值，即：bitmap 全1 ColVal.NilCount == 0
-- 每列的数据行数必须是相等的（空列用bitmap标识）,即 ColVal.Len 都相同
-- 对于string，tag 类型的列: `ColVal.Len == len(ColVal.Offset)`
+- time 列不能包含空值，即：bitmap 全 1, 且 `ColVal.NilCount == 0`
+- 每列的数据行数必须是相等的（空行用bitmap标识）,即 ColVal.Len 都相同
+- 对于string和tag 类型的列: `ColVal.Len == len(ColVal.Offset)`
 
 ##### 空行举例: 写入三行int64数据，第二行为空
 
